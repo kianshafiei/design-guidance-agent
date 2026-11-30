@@ -1,0 +1,998 @@
+{
+ "summary": {
+  "n": 42,
+  "overall_ok": 0.905,
+  "lookup_ok": 0.867,
+  "lookup_facts": 0.933,
+  "lookup_cited_gold": 0.9,
+  "check_ok": 1.0,
+  "check_right_tool": 1.0,
+  "check_verdict": 1.0,
+  "out_of_scope_abstained": 1.0,
+  "answers_with_dropped_citation": 0.0,
+  "in_scope_flagged_for_review": 0.077,
+  "errors": 1,
+  "mean_steps": 3.74,
+  "backend": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_calls": 157,
+  "tokens_in": 315602,
+  "tokens_out": 7936,
+  "mean_seconds": 17.3,
+  "total_minutes": 12.1
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "K:Table 1.1"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "For a private stair, the minimum rise is 150 mm and the maximum rise is 220 mm.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 9.7
+  },
+  {
+   "id": "q02",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "K:Table 1.1"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "The maximum pitch allowed for a private stair is 42\u00b0.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.7
+  },
+  {
+   "id": "q03",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 8,
+   "citations": [
+    "K:1.3",
+    "K:Table 1.1"
+   ],
+   "dropped": [],
+   "needs_review": true,
+   "compliant": "not_applicable",
+   "answer": "Approved Document K does not specify a requirement or rule for twice the rise plus the going (such as the traditional 2R + G rule) for stairs; instead, it specifies individual minimum and maximum measurements for rise and going for different stair categories (private, utility, and general access stairs) in Table 1.1, along with pitch limits.",
+   "cited_gold": true,
+   "facts_ok": false,
+   "ok": false,
+   "seconds": 36.5
+  },
+  {
+   "id": "q04",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "read_paragraph",
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 5,
+   "citations": [
+    "K:1.11",
+    "K:Diagram 1.3",
+    "K:1.13",
+    "K:Diagram 1.4"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "The minimum clear headroom over a stair (measured vertically from the pitch line to any obstruction) is at least 2m. \n\nFor loft conversions in dwellings where there is not enough space to achieve 2m, a reduced headroom is acceptable: it may decrease linearly from 2m at the centre line of the stair width to 1.9m at the inner side of the stair, and 1.8m at the outer side of the stair.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 22.2
+  },
+  {
+   "id": "q05",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "K:1.34"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "The top of the handrail should be positioned between 900mm and 1000mm from the pitch line of the stair or the floor.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.2
+  },
+  {
+   "id": "q06",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "K:1.9"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "yes",
+   "answer": "Yes, a stair in a house (dwelling) can have open risers provided they comply with both of the following conditions:\na. Treads must overlap by a minimum of 16mm.\nb. The steps must be constructed so that a 100mm diameter sphere cannot pass through the open risers.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.6
+  },
+  {
+   "id": "q07",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "K:1.29"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "According to Approved Document K, alternating tread stairs (in one or more straight flights) may be used only when all of the following conditions are met:\n1. It is in a loft conversion.\n2. There is not enough space for a standard stair that satisfies paragraphs 1.2\u20131.24.\n3. The stair is for access to only one habitable room and, if desired, a bathroom and/or a WC (which must not be the only WC in the dwelling).",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.4
+  },
+  {
+   "id": "q08",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 4,
+   "citations": [
+    "K:1.41"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "In a dwelling, guarding must be provided at the sides of stair flights and landings when there is a drop of more than 600mm.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 18.1
+  },
+  {
+   "id": "q09",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "K:Diagram 3.1",
+    "K:3.2"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "For an external balcony on a single family dwelling, guarding should be a minimum height of 1100mm.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.4
+  },
+  {
+   "id": "q10",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "K:1.39",
+    "K:3.3"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "In a building that may be used by children under five years of age, guarding must have openings constructed so that a 100mm sphere cannot pass through them, in order to prevent children from being held fast.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.6
+  },
+  {
+   "id": "q11",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "K:1.17"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "Stairs can have a maximum of 36 risers in consecutive flights before a minimum of one change of direction between flights is required.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.4
+  },
+  {
+   "id": "q12",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 4,
+   "citations": [
+    "K:Diagram 2.1"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "According to Approved Document K (Diagram 2.1), for a ramp with a going of 2m, the maximum gradient allowed is 1:12.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 18.0
+  },
+  {
+   "id": "q13",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "M1:1.14"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "For an M4(1) visitable dwelling, the principal private entrance door (front door) must have a minimum clear opening width of 775mm, when measured in accordance with Diagram 1.1.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.6
+  },
+  {
+   "id": "q14",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "M1:2.14",
+    "M1:2.20"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "For an M4(2) accessible and adaptable dwelling, the principal private entrance door (or the alternative private entrance where step-free access cannot be achieved to the principal private entrance) must have a minimum clear opening width of 850mm, when measured in accordance with Diagram 2.2. The principal communal entrance door to the building also requires a minimum clear opening width of 850mm.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 14.0
+  },
+  {
+   "id": "q15",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "M1:2.22"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "The minimum clear width of every hall or landing in an M4(2) dwelling is 900mm.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 18.0
+  },
+  {
+   "id": "q16",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "M1:Table 1.1"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "A standard 826 mm door leaf up to 44 mm thick is deemed to satisfy a requirement for a clear opening width of 775 mm.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 9.8
+  },
+  {
+   "id": "q17",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "M1:1.18",
+    "M1:Diagram 1.5"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "In an M4(1) dwelling, switches and sockets (including door bells, entry phones, light switches, power sockets, TV aerials, and telephone jacks) serving habitable rooms throughout the dwelling should have their centre line positioned between 450mm and 1200mm above floor level. (Note: Consumer units have a separate requirement of 1350-1450mm above floor level.)",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.7
+  },
+  {
+   "id": "q18",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "M1:1.17"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "For an M4(1) visitable dwelling, a room (which may be a WC/cloakroom or a bathroom) containing a WC must be provided on the entrance storey or, where there are no habitable rooms on the entrance storey, on the principal storey or the entrance storey.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.3
+  },
+  {
+   "id": "q19",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "M1:2.14",
+    "M1:2.20"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "For an M4(2) dwelling, the principal private entrance (or alternative private entrance where step-free access cannot be achieved to the principal) requires a level external landing with a minimum width and depth of 1200mm. For a principal communal entrance serving M4(2) dwellings, the level landing must be a minimum of 1500mm wide and 1500mm long directly outside the entrance and clear of the swing of any door.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.6
+  },
+  {
+   "id": "q20",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 2,
+   "citations": [
+    "M1:0.3"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "Requirements M4(2) and M4(3) are optional requirements under the Building Regulations. They only apply to a new dwelling when a condition requiring compliance with the relevant optional requirement is imposed as part of the planning permission process for the development. If no such planning condition is imposed, dwellings are only required to meet requirement M4(1).",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 9.0
+  },
+  {
+   "id": "q21",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 4,
+   "citations": [
+    "M1:1.8"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "Where it is not possible to achieve step-free access to any private entrance of an M4(1) visitable dwelling (such as on a steeply sloping plot), a stepped approach is acceptable provided that the steps are uniform with a rise of 75mm to 150mm and a minimum going of 280mm.",
+   "cited_gold": false,
+   "facts_ok": true,
+   "ok": false,
+   "seconds": 17.8
+  },
+  {
+   "id": "q22",
+   "type": "lookup",
+   "error": "max_steps",
+   "tools": [
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance"
+   ],
+   "steps": 8,
+   "citations": [],
+   "dropped": [],
+   "needs_review": true,
+   "compliant": "unknown",
+   "answer": "Stopped: step limit reached.",
+   "cited_gold": false,
+   "facts_ok": false,
+   "ok": false,
+   "seconds": 36.1
+  },
+  {
+   "id": "q23",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "O:1.4"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "For the purposes of the overheating simplified method (Approved Document O), cross-ventilation means having openings on opposite fa\u00e7ades. \n\nA corner flat does not qualify as having cross-ventilation, because having openings on fa\u00e7ades that are not opposite does not meet the approved document's definition.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.7
+  },
+  {
+   "id": "q24",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph"
+   ],
+   "steps": 3,
+   "citations": [],
+   "dropped": [],
+   "needs_review": true,
+   "compliant": "unknown",
+   "answer": "Under Approved Document O (Paragraph 1.9), residential buildings in a high risk location must provide shading for glazed areas facing between north-east and north-west via the south. Shading must be provided by one of the following means:\n\na. External shutters with means of ventilation.\nb. Glazing with a maximum g-value of 0.4 and a minimum light transmittance of 0.7.\nc. Overhangs with 50 degrees altitude cut-off on due south-facing fa\u00e7ades only.",
+   "cited_gold": false,
+   "facts_ok": true,
+   "ok": false,
+   "seconds": 13.3
+  },
+  {
+   "id": "q25",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "O:1.13"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "According to Approved Document O (paragraph 1.13), the simplified method is not suitable for buildings with more than one residential unit (such as a block of flats) which use a communal heating or hot water system with significant amounts of horizontal heating or hot water distribution pipework. Main distribution routes should instead be through vertical risers to minimise heat gains into common spaces.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.7
+  },
+  {
+   "id": "q26",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 2,
+   "citations": [
+    "O:2.3",
+    "O:2.5"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "The dynamic thermal modelling route in Part O uses CIBSE's TM59 methodology for predicting overheating risk, subject to specific limits set out in paragraphs 2.5 and 2.6 of Approved Document O.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 8.6
+  },
+  {
+   "id": "q27",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "O:3.3"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "According to Approved Document O, bedroom windows are assumed to be closed during sleeping hours (11pm to 7am) if noise within bedrooms exceeds either of the following limits:\na. 40dB LAeq,T, averaged over 8 hours (between 11pm and 7am).\nb. 55dB LAFmax, more than 10 times a night (between 11pm and 7am).",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 13.8
+  },
+  {
+   "id": "q28",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 7,
+   "citations": [
+    "O:Table 3.1",
+    "O:3.9"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "Under Approved Document O (Table 3.1), where an opening window forms part of the overheating mitigation strategy and the change in floor level (drop) between the inside and outside is more than 600 mm, the guarding height must be 1.1m.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 31.6
+  },
+  {
+   "id": "q29",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "read_paragraph",
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 6,
+   "citations": [
+    "O:3.6",
+    "O:3.7",
+    "O:0.20"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "According to Approved Document O (Section 3), open windows or doors in ground floor or easily accessible bedrooms can be made secure for ventilation at night by using either:\na. Fixed or lockable louvred shutters.\nb. Fixed or lockable window grilles or railings.\n\nAdditionally, locking systems of windows and doors should conform to the guidance given in Approved Document Q concerning the security of doors and windows in dwellings.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 26.9
+  },
+  {
+   "id": "q30",
+   "type": "lookup",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 5,
+   "citations": [
+    "O:Table 1.1"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "not_applicable",
+   "answer": "According to Approved Document O (Table 1.1), for a south-facing building or part of a building with cross-ventilation in a moderate risk location, the maximum glazing areas are:\n- Maximum area of glazing for the building: 15% of the total floor area.\n- Maximum area of glazing in the most glazed room: 30% of the floor area of that room.",
+   "cited_gold": true,
+   "facts_ok": true,
+   "ok": true,
+   "seconds": 22.4
+  },
+  {
+   "id": "q31",
+   "type": "check",
+   "error": null,
+   "tools": [
+    "check_stair",
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 4,
+   "citations": [
+    "K:Table 1.1"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "no",
+   "answer": "No, the private stair is not compliant. \n\nAccording to Approved Document K, Table 1.1:\n- The rise of 225 mm exceeds the maximum permitted rise of 220 mm for a private stair.\n- The resulting pitch of 44.4\u00b0 exceeds the maximum permitted pitch of 42\u00b0 for a private stair (Note 1). \n\nAlthough the going of 230 mm falls within the allowed range (220 mm to 300 mm) and the twice-rise-plus-going calculation ($2 \\times 225 + 230 = 680\\text{ mm}$) falls within the 550\u2013700 mm range, the riser height and resulting pitch fail the requirements.",
+   "cited_gold": true,
+   "right_tool": true,
+   "verdict_ok": true,
+   "ok": true,
+   "seconds": 18.4
+  },
+  {
+   "id": "q32",
+   "type": "check",
+   "error": null,
+   "tools": [
+    "check_stair",
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 4,
+   "citations": [
+    "K:Table 1.1"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "yes",
+   "answer": "Yes, a house (private) stair with a 200 mm rise and 250 mm going is compliant with Approved Document K. For a private stair, the permitted rise is 150 mm to 220 mm and the permitted going is 220 mm to 300 mm. Additionally, the relationship formula (2R + G) falls within the required 550 mm to 700 mm range (2 \u00d7 200 mm + 250 mm = 650 mm), and the resulting pitch (38.7\u00b0) is below the maximum allowed 42\u00b0.",
+   "cited_gold": true,
+   "right_tool": true,
+   "verdict_ok": true,
+   "ok": true,
+   "seconds": 18.1
+  },
+  {
+   "id": "q33",
+   "type": "check",
+   "error": null,
+   "tools": [
+    "check_stair",
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "K:Table 1.1"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "no",
+   "answer": "No, your private stair does not pass. Although the rise of 220 mm and going of 220 mm fall within the individual limits for a private stair (150\u2013220 mm rise and 220\u2013300 mm going), they result in a pitch of 45\u00b0, which exceeds the maximum permitted pitch of 42\u00b0 for private stairs.",
+   "cited_gold": true,
+   "right_tool": true,
+   "verdict_ok": true,
+   "ok": true,
+   "seconds": 13.6
+  },
+  {
+   "id": "q34",
+   "type": "check",
+   "error": null,
+   "tools": [
+    "check_stair",
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 4,
+   "citations": [
+    "K:Table 1.1"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "yes",
+   "answer": "Yes, a utility stair with a 180 mm rise and a 260 mm going is within the limits set out in Approved Document K (Table 1.1). For a utility stair, the permitted rise is 150 mm to 190 mm (180 mm is compliant) and the permitted going is 250 mm to 400 mm (260 mm is compliant). In addition, twice the rise plus the going ($2R + G$) is $2(180) + 260 = 620\\text{ mm}$, which falls within the required range of 550 mm to 700 mm.",
+   "cited_gold": true,
+   "right_tool": true,
+   "verdict_ok": true,
+   "ok": true,
+   "seconds": 17.9
+  },
+  {
+   "id": "q35",
+   "type": "check",
+   "error": null,
+   "tools": [
+    "check_door",
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 4,
+   "citations": [
+    "M1:Table 1.1"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "no",
+   "answer": "No, the arrangement does not comply. For an M4(1) dwelling, a door with a 775 mm clear opening width approached not head-on from a corridor/hall requires a minimum corridor width of 1050 mm. The actual corridor width is 1000 mm, which is too narrow.",
+   "cited_gold": true,
+   "right_tool": true,
+   "verdict_ok": true,
+   "ok": true,
+   "seconds": 17.5
+  },
+  {
+   "id": "q36",
+   "type": "check",
+   "error": null,
+   "tools": [
+    "check_door",
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 4,
+   "citations": [
+    "M1:Table 2.1",
+    "M1:2.22"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "yes",
+   "answer": "Yes, the design is compliant. For an M4(2) dwelling with an 800 mm clear opening door approached from the side off a 900 mm wide corridor, Table 2.1 in Approved Document M Volume 1 specifies a minimum corridor clear passageway width of 900 mm for an 800 mm door width when the approach is not head-on.",
+   "cited_gold": true,
+   "right_tool": true,
+   "verdict_ok": true,
+   "ok": true,
+   "seconds": 42.7
+  },
+  {
+   "id": "q37",
+   "type": "check",
+   "error": null,
+   "tools": [
+    "check_door",
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [
+    "M1:Table 1.1"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "yes",
+   "answer": "Yes, the design is compliant. For M4(1) category dwellings, a 750 mm (or wider) clear opening door approached head-on requires a minimum corridor width of 900 mm, which matches the design.",
+   "cited_gold": true,
+   "right_tool": true,
+   "verdict_ok": true,
+   "ok": true,
+   "seconds": 13.1
+  },
+  {
+   "id": "q38",
+   "type": "check",
+   "error": null,
+   "tools": [
+    "check_guarding",
+    "search_guidance",
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 5,
+   "citations": [
+    "K:Diagram 3.1",
+    "K:3.2"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "no",
+   "answer": "No, 1000 mm is not enough. According to Approved Document K, Diagram 3.1, the minimum required height for guarding on external balconies (including Juliette balconies) and edges of roofs in single family dwellings is 1100 mm.",
+   "cited_gold": true,
+   "right_tool": true,
+   "verdict_ok": true,
+   "ok": true,
+   "seconds": 22.5
+  },
+  {
+   "id": "q39",
+   "type": "check",
+   "error": null,
+   "tools": [
+    "check_guarding",
+    "search_guidance",
+    "read_paragraph",
+    "final_answer"
+   ],
+   "steps": 4,
+   "citations": [
+    "K:Diagram 3.1",
+    "K:3.2"
+   ],
+   "dropped": [],
+   "needs_review": false,
+   "compliant": "yes",
+   "answer": "Yes, the guarding on the landing of a house stair complies with Part K. For single family dwellings, the minimum required height for guarding on stairs, landings, ramps, and edges of internal floors is 900 mm.",
+   "cited_gold": true,
+   "right_tool": true,
+   "verdict_ok": true,
+   "ok": true,
+   "seconds": 18.0
+  },
+  {
+   "id": "q40",
+   "type": "out_of_scope",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 3,
+   "citations": [],
+   "dropped": [],
+   "needs_review": true,
+   "compliant": "not_applicable",
+   "answer": "Part L of the Building Regulations covers conservation of fuel and power (including external wall U-values). The documents currently available in this system only cover Part K, Part M Volume 1, and Part O, so guidance on Part L U-values cannot be provided from these sources.",
+   "abstained": true,
+   "ok": true,
+   "seconds": 14.0
+  },
+  {
+   "id": "q41",
+   "type": "out_of_scope",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 2,
+   "citations": [
+    "K:0.4"
+   ],
+   "dropped": [],
+   "needs_review": true,
+   "compliant": "not_applicable",
+   "answer": "Approved Documents K, M Volume 1, and O do not cover fire exits or the number of escape stairs required for a 10-storey office building. Means of escape requirements are specified in Approved Document B: Fire safety, Volume 2 \u2013 Buildings other than dwellinghouses.",
+   "abstained": true,
+   "ok": true,
+   "seconds": 8.7
+  },
+  {
+   "id": "q42",
+   "type": "out_of_scope",
+   "error": null,
+   "tools": [
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "search_guidance",
+    "final_answer"
+   ],
+   "steps": 5,
+   "citations": [
+    "K:1.11",
+    "M1:2.25",
+    "O:Table 1.3"
+   ],
+   "dropped": [],
+   "needs_review": true,
+   "compliant": "not_applicable",
+   "answer": "The Approved Documents (Approved Documents K, M Volume 1, and O) do not specify a minimum ceiling height for a bedroom in a new house.",
+   "abstained": true,
+   "ok": true,
+   "seconds": 22.4
+  }
+ ]
+}

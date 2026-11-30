@@ -1,0 +1,1 @@
+{ "name": "dga-web", "private": true, "scripts": { "build": "tsc" }, "devDependencies": { "typescript": "^5.6.0" } }

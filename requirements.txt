@@ -1,0 +1,7 @@
+numpy>=1.26
+onnxruntime>=1.17
+tokenizers>=0.15
+rank-bm25==0.2.2
+fastapi>=0.110
+uvicorn>=0.27
+pytest>=8

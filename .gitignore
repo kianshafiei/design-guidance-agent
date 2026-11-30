@@ -1,0 +1,8 @@
+model/model.onnx
+docs/*.pdf
+docs/*.txt
+__pycache__/
+.pytest_cache/
+web/node_modules/
+gemini_key.txt
+venv/

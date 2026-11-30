@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design guidance agent</title>
+<style>
+  :root { --ink:#1d1d1f; --mute:#6b6b70; --line:#e3e3e6; --ok:#1f7a4d; --fail:#b3261e; --warn:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); margin: 0; background: #fafafa; }
+  header { padding: 20px 28px; border-bottom: 1px solid var(--line); background: #fff; }
+  header h1 { margin: 0; font-size: 18px; } header p { margin: 4px 0 0; color: var(--mute); font-size: 13px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; padding: 24px 28px; }
+  textarea { width: 100%; height: 84px; padding: 10px; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+  button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; }
+  button.example { background: #fff; color: var(--ink); border-color: var(--line); font-size: 13px; margin: 6px 6px 0 0; }
+  .answer { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .b { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 10px; border: 1px solid currentColor; margin-right: 6px; }
+  .ok { color: var(--ok); } .fail { color: var(--fail); } .warn { color: var(--warn); } .neutral { color: var(--mute); }
+  .err { color: var(--fail); } code { font-size: 13px; } details span { color: var(--mute); font-size: 12px; }
+  #reader { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 14px; min-height: 200px; }
+  #reader pre { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Consolas, monospace; } .sec { color: var(--mute); }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Design guidance agent</h1>
+  <p>Answers from Approved Documents K, M Vol 1 and O, with clause citations checked against what the tools returned.</p>
+</header>
+<main>
+  <section>
+    <textarea id="q" placeholder="Ask a design question…"></textarea>
+    <p><button id="go">Ask</button></p>
+    <div>
+      <button class="example">Is a 225 mm rise with a 230 mm going OK for a stair in a house?</button>
+      <button class="example">A 775 mm clear door opens off a 1000 mm hall, not head-on. Does it meet M4(1)?</button>
+      <button class="example">How high must guarding be on a balcony of a house?</button>
+      <button class="example">Which overheating method applies to a flat in central London?</button>
+    </div>
+    <div id="out"></div>
+  </section>
+  <section><div id="reader"><p class="sec">Click a source to read the paragraph.</p></div></section>
+</main>
+<script type="module" src="/static/main.js"></script>
+</body>
+</html>
