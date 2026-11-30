@@ -6,6 +6,10 @@ On UK housing projects, architects keep checking designs against the Approved Do
 
 This project is an agent that does that lookup and the arithmetic, and can show where every number came from. It also serves as the back end for [revit-agent](https://github.com/kianshafiei/revit-agent), which runs the same checks inside Revit.
 
+![web page](results/web_ui.jpg)
+
+*The web page: the answer, the verified source, and the cited table open beside it (a live run with Gemini).*
+
 ![results](results/results.png)
 
 ## What it does
