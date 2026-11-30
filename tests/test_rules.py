@@ -57,3 +57,28 @@ def test_bad_input():
         rules.check_stair("ladder", 200, 250)
     with pytest.raises(ValueError):
         rules.check_door("M4(1)", "wide", 900, "head-on")
+
+
+def test_iran_values_match_transcribed_clauses():
+    t = CH["IR4:4-5-1-7-1"].text
+    assert "0.28 m" in t and "between 0.63 and 0.64 m" in t
+    t = CH["IR4:4-9-9-1-1"].text
+    assert "1.10 m" in t and "0.90 m" in t
+    assert "0.90 m" in CH["IR4:4-7-1-1-6"].text and "0.90 m" in CH["IR4:4-5-1-5-1"].text
+
+
+@pytest.mark.parametrize("rise,going,ok", [(175, 285, True), (180, 280, True), (170, 280, False), (175, 270, False)])
+def test_iran_stair(rise, going, ok):
+    assert rules.check_stair("private", rise, going, jurisdiction="iran")["compliant"] is ok
+
+
+def test_iran_guarding_and_door():
+    assert rules.check_guarding("dwelling_stair_landing", 900, jurisdiction="iran")["compliant"] is True
+    assert rules.check_guarding("dwelling_balcony_roof_edge", 1000, jurisdiction="iran")["compliant"] is False
+    assert rules.check_door("M4(1)", 700, 850, jurisdiction="iran")["compliant"] is False
+    assert rules.check_door("M4(1)", 850, 950, jurisdiction="iran", door_role="main_entrance")["compliant"] is False
+
+
+def test_unknown_jurisdiction_refuses():
+    with pytest.raises(ValueError):
+        rules.check_stair("private", 170, 280, jurisdiction="france")

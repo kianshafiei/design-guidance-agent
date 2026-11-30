@@ -34,7 +34,8 @@ class Chunk:
     text: str
 
     def cite(self) -> str:
-        names = {"K": "Approved Document K", "M1": "Approved Document M Vol 1", "O": "Approved Document O"}
+        names = {"K": "Approved Document K", "M1": "Approved Document M Vol 1", "O": "Approved Document O",
+                 "IR4": "Iran National Building Regulations, Topic 4"}
         return f"{names.get(self.doc, self.doc)}, {self.ref} (p.{self.page})"
 
 

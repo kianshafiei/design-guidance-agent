@@ -21,9 +21,9 @@ question ──► Gemini (function calling) ──► tools ──► final_ans
 tools: search_guidance · read_paragraph · check_stair · check_door · check_guarding
 ```
 
-1. **Reads the real documents.** `dga/ingest.py` turns three Approved Documents (K 2013; M Vol 1 2015 with 2016 amendments; O 2021) into 334 citable chunks, one per numbered paragraph, table or diagram. Each chunk keeps its printed page number and section.
+1. **Reads the real documents.** `dga/ingest.py` turns three Approved Documents (K 2013; M Vol 1 2015 with 2016 amendments; O 2021) into 334 citable chunks, one per numbered paragraph, table or diagram. Each chunk keeps its printed page number and section. Ten clauses of Iran's National Building Regulations, Topic 4 (1396 edition: stairs, corridors, main doors, guarding) are transcribed from the scanned original, with the Persian text kept beside an English translation.
 2. **Hybrid search.** BM25 finds exact terms ("M4(2)", "going"). MiniLM embeddings through ONNX find paragraphs that use different words. Reciprocal rank fusion merges the two.
-3. **Numbers are never left to the model.** Compliance limits live in `dga/rules.py`, copied from Table 1.1 and Diagram 3.1 of K and Tables 1.1 and 2.1 of M. The tests check every limit against the text of the ingested chunk, so a typo in a rule fails the build.
+3. **Numbers are never left to the model.** Compliance limits live in `dga/rules.py`, grouped by jurisdiction (England, Iran), copied from Table 1.1 and Diagram 3.1 of K, Tables 1.1 and 2.1 of M, and Mabhas 4 clauses 4-5-1-7-1, 4-7-1-1-6, 4-5-1-5-1 and 4-9-9-1-1. An unknown jurisdiction is refused rather than guessed. The tests check every limit against the text of the ingested chunk, so a typo in a rule fails the build.
 4. **Citations are verified.** The agent must finish by calling `final_answer` with the ids it relied on. Any id that no tool returned during that conversation is removed, and the answer is flagged for review.
 5. **Two back ends, one protocol.** The agent uses Gemini through its REST function-calling API, or a local model through Ollama, so project documents can stay on the machine. The C# Revit add-in speaks the same protocol.
 6. **FastAPI service and a TypeScript page.** The page shows the answer, the tool calls, and the cited paragraphs (click one to read it). The service serves that page plus `/ask`, `/search` and `/check/*`.
@@ -36,9 +36,11 @@ tools: search_guidance · read_paragraph · check_stair · check_door · check_g
 
 | Method | Recall@5 | MRR |
 |---|---|---|
-| Keyword (BM25) | 0.80 | 0.72 |
-| Semantic (MiniLM) | 0.82 | 0.60 |
-| **Hybrid (RRF)** | **0.95** | **0.73** |
+| Keyword (BM25) | 0.80 | 0.69 |
+| Semantic (MiniLM) | 0.80 | 0.59 |
+| **Hybrid (RRF)** | **0.95** | **0.72** |
+
+*(Re-run after adding the Iran clauses; the agent results below were measured before that addition.)*
 
 **Full agent.** An answer counts as correct only if it contains the right figures **and** cites a correct clause, or, for checks, gives the right verdict from the right tool **and** cites the right clause.
 
@@ -65,7 +67,7 @@ What the numbers say:
 - **Optimistic test set.** I wrote the 42 questions after reading the documents, so treat the scores as optimistic. Practitioners' real questions would be harder.
 - **One annotator.** The expected clauses are my judgement, so a different clause that also supports the answer counts as wrong (q21).
 - **Model choice was forced.** Gemini's larger Flash models returned "high demand" errors on the day, so the evaluation uses Flash-Lite. The model name is a setting (`GEMINI_MODEL`).
-- **Narrow coverage.** Three Approved Documents, England only. It covers no other Parts, no Welsh or Scottish guidance, and no British Standards referenced from the documents. This is a design aid, not a compliance sign-off.
+- **Narrow coverage.** Three Approved Documents for England plus ten transcribed clauses of Iran's Topic 4. It covers no other Parts, no Welsh or Scottish guidance, and no British Standards referenced from the documents. This is a design aid, not a compliance sign-off.
 
 ## Run it
 
@@ -73,7 +75,7 @@ What the numbers say:
 pip install -r requirements.txt
 python scripts/get_model.py && python scripts/get_docs.py
 python -m dga.ingest docs data/chunks.jsonl      # needs poppler's pdftotext
-python -m pytest -q tests                        # 20 tests, offline
+python -m pytest -q tests                        # 27 tests, offline
 python evaluate.py retrieval
 python evaluate.py agent --backend gemini        # GEMINI_API_KEY or gemini_key.txt
 python evaluate.py agent --backend ollama        # local model

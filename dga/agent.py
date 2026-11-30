@@ -12,8 +12,10 @@ from dataclasses import dataclass, field
 from . import rules
 from .index import Index
 
-SYSTEM = """You help architects check designs against the Approved Documents for England
-(K: stairs, ramps, guarding; M Volume 1: access to dwellings; O: overheating).
+SYSTEM = """You help architects check designs against building regulations. Loaded: England's Approved
+Documents (K: stairs, ramps, guarding; M Volume 1: access to dwellings; O: overheating) and Iran's
+National Building Regulations Topic 4 (document IR4). Use the jurisdiction of the project; if it is not
+stated, assume England and say so.
 Rules:
 - Use tools. Search before answering; read a paragraph or table in full when a number matters.
 - For a yes/no compliance question with measured values, call the matching check_* tool.
@@ -27,7 +29,7 @@ TOOLS = [
                     "Returns ids, references and text.",
      "parameters": {"type": "object", "properties": {
          "query": {"type": "string"},
-         "document": {"type": "string", "enum": ["K", "M1", "O"],
+         "document": {"type": "string", "enum": ["K", "M1", "O", "IR4"],
                       "description": "Optional: limit to one Approved Document."},
          "k": {"type": "integer", "description": "Number of results, 1-8 (default 5)."}},
          "required": ["query"]}},
@@ -38,6 +40,7 @@ TOOLS = [
      "description": "Check stair rise, going and pitch against Approved Document K.",
      "parameters": {"type": "object", "properties": {
          "stair_type": {"type": "string", "enum": ["private", "utility", "general_access"]},
+         "jurisdiction": {"type": "string", "enum": ["england", "iran"], "description": "Default england."},
          "rise_mm": {"type": "number"}, "going_mm": {"type": "number"}},
          "required": ["stair_type", "rise_mm", "going_mm"]}},
     {"name": "check_door",
@@ -45,6 +48,8 @@ TOOLS = [
                     "(Approved Document M Vol 1).",
      "parameters": {"type": "object", "properties": {
          "category": {"type": "string", "enum": ["M4(1)", "M4(2)"]},
+         "jurisdiction": {"type": "string", "enum": ["england", "iran"], "description": "Default england."},
+         "door_role": {"type": "string", "enum": ["internal", "main_entrance"]},
          "clear_width_mm": {"type": "number"},
          "corridor_width_mm": {"type": "number"},
          "approach": {"type": "string", "enum": ["head-on", "not head-on"]}},
@@ -53,6 +58,7 @@ TOOLS = [
      "description": "Check a guarding (balustrade) height against Approved Document K.",
      "parameters": {"type": "object", "properties": {
          "location": {"type": "string", "enum": rules.GUARD_LOCATIONS},
+         "jurisdiction": {"type": "string", "enum": ["england", "iran"], "description": "Default england."},
          "height_mm": {"type": "number"}},
          "required": ["location", "height_mm"]}},
     {"name": "final_answer",
